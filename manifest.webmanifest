@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Table de jeux — Compteur",
+  "short_name": "Table de jeux",
+  "description": "Compteur de scores pour vos jeux de société.",
+  "lang": "fr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4efe6",
+  "theme_color": "#1f5948",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
