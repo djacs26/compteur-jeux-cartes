@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4efe6"><title>Table de jeux — Compteur</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f5948"><meta name="description" content="Compteur de scores pour vos jeux de société."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>Table de jeux — Compteur</title>
 <style>
 :root{color-scheme:light;--bg:#f4efe6;--panel:#fffdf8;--panel2:#fff;--line:#e6ddcf;--txt:#202a27;--muted:#75817b;--accent:#e96945;--green:#246b56;--red:#b94b48;--shadow:0 12px 30px rgba(48,38,25,.07)}
 *{box-sizing:border-box}
@@ -106,4 +106,5 @@ $('endGame').onclick=()=>{if(game==='rois'&&session.rounds.length!==11){$('valid
 $('addPlayer').onclick=()=>{let n=$('newPlayer').value.trim();if(!n)return;if(!db.players.includes(n))db.players.push(n);$('newPlayer').value='';persist();renderHome()};$('newPlayer').onkeydown=e=>{if(e.key==='Enter')$('addPlayer').click()};$('homeBtn').onclick=showHome;$('refreshBtn').onclick=()=>{const u=new URL(window.location.href);u.searchParams.set('maj',Date.now().toString());window.location.replace(u.toString())};$('changeGame').onclick=()=>{if(confirm('Garder cette partie en cours et revenir à l’accueil ?')){saveActive();showHome()}};
 $('exportBtn').onclick=()=>{let rows=[['Jeu','Date','Joueurs','Manches','Classement']];db.history.forEach(h=>rows.push([h.game,h.date,h.players.join(' / '),h.rounds,(h.totals||[]).map(x=>x.name+': '+x.total).join(' / ')]));let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(';')).join('\n');let a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='historique-jeux.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 renderHome();if(db.active){$('resumeInfo').textContent=`${G[db.active.key].name} · ${db.active.players.length} joueurs · ${db.active.rounds.length} manche(s) enregistrée(s)`;$('resumeBtn').disabled=false}
+if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.error('Service worker:',err)));}
 </script></body></html>
