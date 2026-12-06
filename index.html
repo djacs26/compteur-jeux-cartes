@@ -62,6 +62,61 @@ td.total{color:var(--green);font-weight:900}
 #saveRound{background:var(--green)}
 @media(min-width:700px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}.game{min-height:155px;padding:19px}.wrap{padding-top:30px}}
 @media(max-width:520px){.wrap{padding:15px 12px 45px}.top{margin-bottom:20px}.brand{font-size:22px}.panel{padding:16px;border-radius:19px;margin:12px 0}#home>.panel:first-child{padding:19px}.games{gap:10px}.game{min-height:137px;padding:13px;border-radius:16px}.game strong{font-size:15px}.actions button{flex:1 1 42%}}
+
+/* Refined mobile-first scoring interface */
+:root{--bg:#f3f5f2;--panel:#ffffff;--panel2:#f8faf8;--line:#e4e9e5;--txt:#182923;--muted:#718078;--accent:#e56b4f;--green:#176b50;--red:#b94b48;--shadow:0 10px 28px rgba(24,41,35,.07)}
+body{background:var(--bg);color:var(--txt)}
+.wrap{max-width:980px}
+.top{background:linear-gradient(125deg,#123d32,#176b50);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:20px 22px;box-shadow:0 14px 30px rgba(18,61,50,.16)}
+.brand{font-size:26px;letter-spacing:-1px}
+.top .sub{color:#d5e8df}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(24,41,35,.045)}
+#home>.panel:first-child{background:linear-gradient(180deg,#fff 0%,#fbfdfb 100%)}
+h1{font-size:clamp(25px,5vw,32px);font-weight:850;letter-spacing:-1px}
+h2{font-size:19px;font-weight:850}
+.games{gap:14px}
+.game{min-height:148px;border:1px solid #e4eae5;border-radius:20px;background:#fff;padding:17px;box-shadow:0 5px 16px rgba(24,41,35,.045)}
+.game:after{width:105px;height:105px;right:-28px;bottom:-38px;opacity:.65}
+.game span:first-child{width:52px;height:52px;border-radius:17px;font-size:27px!important;box-shadow:inset 0 0 0 1px rgba(20,50,35,.04)}
+.game strong{font-size:16px;font-weight:850}
+.game small{font-size:12px}
+button{border-radius:13px;padding:12px 17px;font-weight:800;transition:transform .15s,filter .15s}
+button:active{transform:translateY(1px) scale(.985)}
+button.secondary{background:#edf4ef;color:#18543f;border-color:#dce9df}
+input,select{border:1px solid #dce5de;border-radius:13px;padding:13px;background:#fbfdfb}
+input:focus,select:focus{border-color:#23815e;box-shadow:0 0 0 4px rgba(35,129,94,.12)}
+.rule{background:#f0f7f2;border:1px solid #dcebe0;border-radius:16px;padding:16px;color:#365347;line-height:1.55}
+.entry{border:1px solid #e2eae4;border-radius:17px;background:linear-gradient(180deg,#fff,#fbfdfb);padding:15px;box-shadow:0 4px 12px rgba(24,41,35,.035)}
+.entry .name{font-size:16px;font-weight:900;color:#174b39;padding-bottom:9px;border-bottom:1px solid #edf1ed;margin-bottom:12px}
+.entry input[type=number]{font-size:20px;font-weight:800;min-height:48px;color:#174b39}
+.entry .check{background:#f1f7f2;border-radius:12px;padding:10px;font-size:13px;font-weight:700}
+.entry .notice{font-size:12px;font-weight:800;color:#176b50;background:#eff7f1;border-radius:10px;padding:8px 10px}
+.pill{background:#eaf4ed;color:#176044;padding:6px 11px;font-size:11px;letter-spacing:.2px}
+.tablewrap{border-radius:16px;border-color:#e4eae5}
+th{background:#f3f7f3;color:#66766d}
+td.total{font-size:15px;color:#176b50}
+.historyrow{gap:12px;padding:14px 2px}
+#saveRound{background:linear-gradient(120deg,#176b50,#21815f);box-shadow:0 6px 14px rgba(23,107,80,.18)}
+#endGame{margin-left:auto}
+#gameScreen>.panel:first-child{background:linear-gradient(135deg,#fff 0%,#f0f7f2 100%)}
+#gameTitle{font-size:clamp(25px,5vw,34px);font-weight:900;letter-spacing:-1px}
+#validation{font-weight:750}
+@media(max-width:520px){
+ .wrap{padding:12px 11px 38px}
+ .top{padding:16px;border-radius:20px;gap:12px}
+ .brand{font-size:22px}
+ .panel{padding:15px;border-radius:18px}
+ .games{gap:10px}
+ .game{min-height:142px;padding:14px;border-radius:17px}
+ .game span:first-child{width:46px;height:46px}
+ .players,.scoreform{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .entry{padding:11px}
+ .entry .name{font-size:14px}
+ .entry input[type=number]{font-size:18px;padding:10px}
+ .actions{gap:8px}
+ .actions button{flex:1 1 44%;font-size:13px;padding:12px 10px}
+ #endGame{margin-left:0}
+}
 </style></head><body><main class="wrap">
 <header class="top"><div><div class="brand">TABLE <span>DE JEUX</span></div><div class="sub">9 jeux · scores dédiés · sauvegarde automatique</div></div><div class="row"><button class="secondary" id="homeBtn">Accueil</button><button id="refreshBtn" type="button" aria-label="Mettre à jour la page">↻ Mise à jour</button></div></header>
 <section id="home"><div class="panel"><h1>Choisis ton jeu</h1><div class="sub">Sélectionne un jeu pour afficher son compteur adapté.</div><div id="games" class="games"></div></div>
