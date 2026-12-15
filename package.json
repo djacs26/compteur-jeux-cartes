@@ -1,0 +1,16 @@
+{
+  "name": "chantier-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Application mobile de gestion de chantier pour artisan plombier chauffagiste",
+  "scripts": {
+    "build": "node -e \"require('fs').mkdirSync('www',{recursive:true})\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
